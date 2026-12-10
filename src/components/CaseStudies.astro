@@ -1,0 +1,60 @@
+---
+import { caseStudies } from '../data/portfolio';
+---
+<section class="section wrap" id="projects">
+  <div class="sec-head">
+    <h2>Selected projects</h2>
+    <span class="label">Mobile · Kiosk · 2024–2025</span>
+  </div>
+
+  <div class="grid">
+    {caseStudies.map((c) => (
+      <article class="card item reveal">
+        <div class={`stage stage--${c.device}`}>
+          {c.screens.map((s, j) => (
+            <div class="device"><img src={s} alt={`${c.title} screen ${j + 1}`} loading="lazy" decoding="async" /></div>
+          ))}
+        </div>
+        <div class="info">
+          <div class="top">
+            <h3>{c.title}</h3>
+            <span class="label">{c.year}</span>
+          </div>
+          <p class="desc">{c.description}</p>
+          <div class="meta">
+            <span class="chip">{c.kind}</span>
+            <span class="chip">{c.role}</span>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .item { overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, box-shadow .2s; }
+  .item:hover { border-color: #dcdad5; box-shadow: 0 12px 32px -18px rgba(0,0,0,.18); }
+  .stage {
+    background: var(--soft); margin: 6px; border-radius: 13px; padding: 28px 24px 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end;
+    height: 300px; overflow: hidden;
+  }
+  .device { background: #1c1c1e; padding: 4px; border-radius: 18px 18px 0 0; transition: transform .35s ease; }
+  .device img { width: 100%; aspect-ratio: 9/18; object-fit: cover; object-position: top; border-radius: 14px 14px 0 0; background: #fff; }
+  .stage--kiosk .device { border-radius: 10px 10px 0 0; padding: 5px; }
+  .stage--kiosk .device img { aspect-ratio: 5/7; border-radius: 6px 6px 0 0; }
+  .device:nth-child(2) { transform: translateY(-16px); }
+  .item:hover .device { transform: translateY(-6px); }
+  .item:hover .device:nth-child(2) { transform: translateY(-22px); }
+
+  .info { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; }
+  h3 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+  .desc { color: var(--ink-2); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .stage { height: 260px; }
+  }
+</style>

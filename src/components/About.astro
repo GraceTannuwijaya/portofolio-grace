@@ -1,0 +1,84 @@
+---
+import { profile, experience, achievements, education, organizations, tools } from '../data/portfolio';
+const groups = [
+  { title: 'Experience', rows: experience.map((e) => ({ t: e.role, s: e.org, d: e.period })) },
+  { title: 'Education', rows: education.map((e) => ({ t: e.school, s: e.detail, d: e.period })) },
+  { title: 'Organizations', rows: organizations.map((o) => ({ t: o.role, s: o.org, d: o.period })) },
+];
+---
+<section class="section wrap" id="about">
+  <div class="sec-head">
+    <h2>About</h2>
+    <span class="label">Background</span>
+  </div>
+
+  <div class="layout">
+    <aside class="card bio reveal">
+      {profile.about.map((p) => <p>{p}</p>)}
+      <div class="tools">
+        <p class="label">Toolkit</p>
+        <div class="chips">{tools.map((t) => <span class="chip">{t}</span>)}</div>
+      </div>
+    </aside>
+
+    <div class="card groups reveal">
+      {groups.map((g, gi) => (<>
+        <div class="group">
+          <p class="label">{g.title}</p>
+          <ul>
+            {g.rows.map((r) => (
+              <li>
+                <div><p class="t">{r.t}</p><p class="s">{r.s}</p></div>
+                <span class="d">{r.d}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {gi === 0 && (
+      <div class="group ach">
+        <p class="label">Achievement</p>
+        {achievements.map((a) => (
+          <div class="paper">
+            <span class="paper__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 1.75h5.5L12.25 4.5v9.75H4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.25 1.75V4.75h3M6 8h4.5M6 10.5h4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+            <div>
+              <p class="t">“{a.title}”</p>
+              <p class="s">{a.meta}</p>
+            </div>
+            <span class="d">{a.period}</span>
+          </div>
+        ))}
+      </div>
+        )}
+      </>))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .layout { display: grid; grid-template-columns: 1fr 1.35fr; gap: 12px; align-items: start; }
+  .card { padding: 24px; }
+  .bio { display: grid; gap: 14px; color: var(--ink-2); position: sticky; top: 88px; }
+  .bio p:first-child { color: var(--ink); font-weight: 500; }
+  .tools { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .groups { display: grid; gap: 22px; }
+  .group { display: grid; gap: 8px; }
+  .paper { display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: start; }
+  .paper__icon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .ach { padding-top: 22px; border-top: 1px solid var(--line); }
+  .group + .group { padding-top: 22px; border-top: 1px solid var(--line); }
+  ul { list-style: none; display: grid; gap: 12px; }
+  li { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: baseline; }
+  .t { font-weight: 500; font-size: 14.5px; letter-spacing: -.01em; line-height: 1.4; }
+  .s { font-size: 13px; color: var(--ink-2); }
+  .d { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .bio { position: static; }
+  }
+  @media (max-width: 480px) {
+    .paper { grid-template-columns: 32px 1fr; }
+    .paper .d { grid-column: 2; }
+    li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

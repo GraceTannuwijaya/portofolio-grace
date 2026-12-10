@@ -1,0 +1,51 @@
+---
+import { profile } from '../data/portfolio';
+const links = [
+  ['Work', '#work'],
+  ['Projects', '#projects'],
+  ['About', '#about'],
+];
+---
+<header class="nav">
+  <div class="pill">
+    <a href="#top" class="logo" aria-label="Back to top">
+      <img src="/img/portrait.jpg" alt="" width="28" height="28" />
+      <span>Grace T.</span>
+    </a>
+    <nav aria-label="Main">
+      {links.map(([l, h]) => <a href={h} data-link={h}>{l}</a>)}
+    </nav>
+    <a class="cta" href="#contact">Contact</a>
+  </div>
+</header>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('.nav nav a');
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((l) => l.classList.toggle('on', l.dataset.link === `#${e.target.id}`));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['work', 'projects', 'about'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+</script>
+
+<style>
+  .nav { position: sticky; top: 14px; z-index: 50; display: flex; justify-content: center; padding: 0 var(--pad); }
+  .pill {
+    display: flex; align-items: center; gap: 6px; padding: 5px;
+    background: color-mix(in srgb, #fff 82%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 6px 24px -12px rgba(0,0,0,.12);
+  }
+  .logo { display: flex; align-items: center; gap: 8px; padding: 0 10px 0 2px; font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; }
+  .logo img { width: 28px; height: 28px; border-radius: 9px; object-fit: cover; object-position: top; }
+  nav { display: flex; gap: 2px; padding-left: 6px; border-left: 1px solid var(--line); }
+  nav a { font-size: 13.5px; color: var(--ink-2); padding: 7px 12px; border-radius: 9px; transition: background .15s, color .15s; }
+  nav a:hover { color: var(--ink); background: var(--soft); }
+  nav a.on { color: var(--ink); background: var(--soft); font-weight: 500; }
+  .cta { font-size: 13.5px; font-weight: 500; padding: 7px 14px; border-radius: 9px; background: var(--ink); color: #fff; }
+  .cta:hover { background: #333336; }
+  @media (max-width: 420px) { .logo span { display: none; } nav a { padding: 7px 9px; } }
+</style>

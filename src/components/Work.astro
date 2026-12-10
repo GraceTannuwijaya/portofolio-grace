@@ -1,0 +1,58 @@
+---
+import { workProjects } from '../data/portfolio';
+---
+<section class="section wrap" id="work">
+  <div class="sec-head">
+    <h2>Industry work</h2>
+    <span class="label">PT Siaga Abdi Utama · 2026</span>
+  </div>
+
+  <div class="card list reveal">
+    {workProjects.map((p, i) => (
+      <details name="work" open={i === 0}>
+        <summary>
+          <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+          <span class="t">{p.title}</span>
+          <span class="type">{p.type}</span>
+          <span class="date">{p.period}</span>
+          <svg class="chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 5.25 7 8.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="body">
+          <p class="sum">{p.summary}</p>
+          <ul>{p.points.map((pt) => <li>{pt}</li>)}</ul>
+          <div class="tags">{p.tags.map((t) => <span class="chip">{t}</span>)}</div>
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .list { overflow: hidden; }
+  details + details { border-top: 1px solid var(--line); }
+  summary {
+    list-style: none; cursor: pointer; display: grid; align-items: center; gap: 16px;
+    grid-template-columns: 28px 1fr 200px 140px 14px; padding: 16px 20px; transition: background .15s;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: #fbfbfa; }
+  .idx { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
+  .t { font-weight: 500; letter-spacing: -.01em; }
+  .type { font-size: 13px; color: var(--ink-2); }
+  .date { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); text-align: right; }
+  .chev { color: var(--ink-3); transition: transform .2s; }
+  details[open] .chev { transform: rotate(180deg); }
+  details[open] summary .t { color: var(--accent); }
+  .body { padding: 0 20px 20px 64px; display: grid; gap: 12px; max-width: 760px; }
+  .sum { color: var(--ink-2); }
+  ul { list-style: none; display: grid; gap: 6px; }
+  li { position: relative; padding-left: 16px; font-size: 14px; }
+  li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+  @media (max-width: 760px) {
+    summary { grid-template-columns: 24px 1fr 14px; row-gap: 2px; }
+    .type, .date { grid-column: 2; text-align: left; }
+    .chev { grid-column: 3; grid-row: 1; }
+    .body { padding-left: 20px; }
+  }
+</style>
