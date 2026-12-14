@@ -31,15 +31,15 @@ import { caseStudies } from '../data/portfolio';
 
 <style>
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .item { overflow: hidden; display: flex; flex-direction: column; border: 1.5px solid var(--ink); box-shadow: 0 5px 0 var(--ink); transition: transform .2s, box-shadow .2s; }
-  .item:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--ink); }
+  .item { overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .item:hover { transform: translateY(-3px); border-color: #c9d2ee; box-shadow: 0 20px 40px -24px rgba(20,26,42,.35); }
   .stage {
-    position: relative; background: var(--c); border-bottom: 1.5px solid var(--ink); padding: 34px 26px 0;
+    position: relative; background: var(--soft); margin: 8px; border-radius: 16px; padding: 38px 26px 0;
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end;
     height: 300px; overflow: hidden;
   }
-  .year { position: absolute; top: 12px; left: 14px; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #fff; border: 1.5px solid var(--ink); }
-  .device { background: var(--ink); padding: 4px; border-radius: 18px 18px 0 0; transition: transform .35s ease; }
+  .year { position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: rgba(255,255,255,.9); color: var(--ink-2); border: 1px solid var(--line); }
+  .device { background: #1f2433; padding: 4px; box-shadow: 0 10px 24px -12px rgba(20,26,42,.45); border-radius: 18px 18px 0 0; transition: transform .35s ease; }
   .device img { width: 100%; aspect-ratio: 9/18; object-fit: cover; object-position: top; border-radius: 14px 14px 0 0; background: #fff; }
   .stage--kiosk .device { border-radius: 10px 10px 0 0; padding: 5px; }
   .stage--kiosk .device img { aspect-ratio: 5/7; border-radius: 6px 6px 0 0; }
@@ -47,8 +47,8 @@ import { caseStudies } from '../data/portfolio';
   .item:hover .device { transform: translateY(-6px); }
   .item:hover .device:nth-child(3) { transform: translateY(-24px); }
 
-  .info { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  h3 { font-size: 24px; font-weight: 750; letter-spacing: -.035em; }
+  .info { padding: 12px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  h3 { font-size: 20px; font-weight: 700; letter-spacing: -.025em; }
   .desc { color: var(--ink-2); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
   @media (max-width: 760px) {
