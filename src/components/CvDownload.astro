@@ -1,5 +1,10 @@
 ---
+// The PDF lives in public/. Its pages are also rendered to images in public/cv/
+// so the preview popup works in every browser (mobile browsers can't show a PDF
+// inside a page). After replacing the PDF, regenerate them with:
+//   pdftoppm -jpeg -r 130 public/Grace_Tannuwijaya_CV.pdf public/cv/page
 const file = '/Grace_Tannuwijaya_CV.pdf';
+const pages = ['/cv/page-1.jpg', '/cv/page-2.jpg'];
 ---
 <section class="wrap cv" aria-labelledby="cv-title">
   <div class="card cv__in">
@@ -11,7 +16,7 @@ const file = '/Grace_Tannuwijaya_CV.pdf';
       <p>Education, experience, projects and skills on two pages · PDF</p>
     </div>
     <div class="cv__actions">
-      <a class="btn btn--line" href={file} target="_blank" rel="noopener">View</a>
+      <button type="button" class="btn btn--line" data-cv-open>View</button>
       <a class="btn btn--dark" href={file} download="Grace_Tannuwijaya_CV.pdf">
         <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Download CV
@@ -20,16 +25,77 @@ const file = '/Grace_Tannuwijaya_CV.pdf';
   </div>
 </section>
 
+<dialog class="cvmodal" data-cv-modal aria-labelledby="cvmodal-title">
+  <div class="cvm__bar">
+    <div>
+      <p class="cvm__title" id="cvmodal-title">Grace Tannuwijaya — CV</p>
+      <p class="cvm__meta">PDF · {pages.length} pages</p>
+    </div>
+    <a class="btn btn--dark cvm__dl" href={file} download="Grace_Tannuwijaya_CV.pdf">
+      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Download</span>
+    </a>
+    <button type="button" class="cvm__close" data-cv-close aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="cvm__pages">
+    {pages.map((src, i) => <img src={src} alt={`CV page ${i + 1}`} loading="lazy" width="1105" height="1430" />)}
+  </div>
+</dialog>
+
+<script>
+  const modal = document.querySelector<HTMLDialogElement>('[data-cv-modal]');
+  if (modal) {
+    const pagesEl = modal.querySelector<HTMLElement>('.cvm__pages')!;
+    document.querySelectorAll('[data-cv-open]').forEach((b) =>
+      b.addEventListener('click', () => {
+        modal.showModal();
+        pagesEl.scrollTop = 0;
+        document.documentElement.style.overflow = 'hidden';
+      })
+    );
+    modal.querySelector('[data-cv-close]')!.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+    modal.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  }
+</script>
+
 <style>
   .cv { padding-top: 12px; }
   .cv__in { display: flex; align-items: center; gap: 16px; padding: 16px 16px 16px 20px; flex-wrap: wrap; }
   .cv__icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
   .cv__text { flex: 1; min-width: 180px; }
   h2 { font-size: 16px; font-weight: 600; letter-spacing: -.015em; }
-  p { font-size: 13px; color: var(--ink-2); }
+  .cv__text p { font-size: 13px; color: var(--ink-2); }
   .cv__actions { display: flex; gap: 8px; }
+  button.btn { font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; color: var(--ink); }
+
+  .cvmodal {
+    border: 0; padding: 0; margin: auto; background: var(--bg); border-radius: 18px; overflow: hidden;
+    width: min(860px, 100vw - 24px); height: min(92dvh, 1100px); max-width: none; max-height: none;
+    display: none; flex-direction: column; box-shadow: 0 30px 80px -20px rgba(0,0,0,.5);
+  }
+  .cvmodal[open] { display: flex; animation: pop .22s ease; }
+  .cvmodal::backdrop { background: rgba(10, 10, 12, .72); backdrop-filter: blur(3px); animation: fade .22s ease; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+  @keyframes fade { from { opacity: 0; } }
+
+  .cvm__bar { display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .cvm__bar > div { margin-right: auto; }
+  .cvm__title { font-weight: 600; font-size: 14.5px; letter-spacing: -.01em; }
+  .cvm__meta { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
+  .cvm__dl { height: 38px; }
+  .cvm__close { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; cursor: pointer; color: var(--ink); }
+  .cvm__close:hover { border-color: var(--ink-3); }
+  .cvm__pages { flex: 1; overflow-y: auto; padding: 20px; display: grid; gap: 16px; justify-items: center; overscroll-behavior: contain; background: var(--soft); }
+  .cvm__pages img { width: 100%; max-width: 760px; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 8px 24px -12px rgba(0,0,0,.25); }
+
   @media (max-width: 520px) {
     .cv__actions { width: 100%; }
     .cv__actions .btn { flex: 1; justify-content: center; }
+    .cvm__pages { padding: 10px; gap: 10px; }
+    .cvm__dl span { display: none; }
+    .cvm__dl { padding: 0 12px; }
   }
 </style>
