@@ -8,12 +8,13 @@
   --line: #ebe6df;
 
   --pink: #ff5a9e;
-  --pink-2: #ffd6e7;
-  --butter: #ffe27a;
-  --mint: #bff0d4;
-  --sky: #cfe3ff;
-  --lilac: #e4dcff;
-  --peach: #ffd9c2;
+  --pink-2: #fde6ef;
+  /* Soft neutrals: one accent (pink) on a warm grey/white base */
+  --butter: #fde6ef;
+  --mint: #f3f0eb;
+  --sky: #f3f0eb;
+  --lilac: #f3f0eb;
+  --peach: #f3f0eb;
   --accent: var(--pink);
   --accent-soft: var(--pink-2);
   --green: #1fae5b;
