@@ -163,6 +163,9 @@ const org = experience[0].org;
 
   @media (max-width: 900px) {
     .content { grid-template-columns: 1fr; }
-    .side { position: static; }
+    .side { position: static; grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+  @media (max-width: 600px) {
+    .side { grid-template-columns: 1fr; }
   }
 </style>

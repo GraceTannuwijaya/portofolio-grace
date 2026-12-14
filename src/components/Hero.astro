@@ -93,11 +93,15 @@ const marquee = ['UI/UX Design', 'Design Systems', 'User Flows', 'Prototyping', 
   .marquee i { color: var(--pink); font-style: normal; }
   @keyframes slide { to { transform: translateX(-50%); } }
 
-  @media (max-width: 860px) {
-    .bento { grid-template-columns: 1fr 1fr; grid-template-areas: 'intro intro' 'photo now' 'photo now' 's1 s2'; }
+  /* Tablet portrait: photo on the left spanning two rows, details on the right */
+  @media (max-width: 900px) {
+    .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: 'intro intro intro' 'photo now now' 'photo s1 s2'; }
+    .photo img { aspect-ratio: auto; height: 100%; min-height: 0; }
+    .stat__v { font-size: 44px; }
   }
-  @media (max-width: 520px) {
-    .bento { grid-template-areas: 'intro intro' 'photo photo' 'now now' 's1 s2'; }
+  @media (max-width: 600px) {
+    .bento { grid-template-columns: 1fr 1fr; grid-template-areas: 'intro intro' 'photo photo' 'now now' 's1 s2'; }
+    .photo img { aspect-ratio: 3/4; height: auto; }
     .photo img { max-height: 380px; }
       .stat__v { font-size: 40px; }
   }
