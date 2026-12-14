@@ -21,6 +21,7 @@ export const profile = {
 
 export type WorkProject = {
   slug: string;
+  color: string;
   title: string;
   platform: string;
   povs: string;
@@ -37,6 +38,7 @@ export type WorkProject = {
 export const workProjects: WorkProject[] = [
   {
     slug: 'mmki-kd-part',
+    color: 'var(--sky)',
     title: 'MMKI KD Part Unpacking & Delivery System',
     platform: "Web application",
     povs: "Operator & admin modules",
@@ -64,6 +66,7 @@ export const workProjects: WorkProject[] = [
   },
   {
     slug: 'moover',
+    color: 'var(--mint)',
     title: 'Moover 2.0',
     platform: "Mobile application",
     povs: "4 Driver POV \u00b7 1 Admin POV \u00b7 1 Passenger POV",
@@ -92,6 +95,7 @@ export const workProjects: WorkProject[] = [
   },
   {
     slug: 'sau-app-market',
+    color: 'var(--lilac)',
     title: 'SAU App Market',
     platform: "Web platform",
     povs: "User POV \u00b7 Admin POV",
@@ -117,6 +121,7 @@ export const workProjects: WorkProject[] = [
   },
   {
     slug: 'talenta-brilian',
+    color: 'var(--butter)',
     title: 'Talenta Brilian',
     platform: "Web platform",
     povs: "Job seeker POV",
@@ -142,6 +147,7 @@ export const workProjects: WorkProject[] = [
   },
   {
     slug: 'mysau-lite',
+    color: 'var(--peach)',
     title: 'MySAU Lite Version',
     platform: "Web application (HRIS)",
     povs: "Employee POV \u00b7 Admin POV",
@@ -168,6 +174,7 @@ export const workProjects: WorkProject[] = [
   },
   {
     slug: 'sau-travel',
+    color: 'var(--pink-2)',
     title: 'SAU Travel V2',
     platform: "Web platform",
     povs: "4 User POV \u00b7 2 Admin POV",
@@ -202,12 +209,14 @@ export type CaseStudy = {
   description: string;
   screens: string[];
   device: 'phone' | 'kiosk';
+  color: string;
 };
 
 export const caseStudies: CaseStudy[] = [
   {
     no: '01',
     title: 'Fojo',
+    color: 'var(--butter)',
     year: '2024',
     kind: 'Individual project',
     role: 'Designer, prototype maker and arranger',
@@ -219,6 +228,7 @@ export const caseStudies: CaseStudy[] = [
   {
     no: '02',
     title: 'JoBest',
+    color: 'var(--sky)',
     year: '2024',
     kind: 'Group project',
     role: 'Application design prototype maker and arranger',
@@ -230,6 +240,7 @@ export const caseStudies: CaseStudy[] = [
   {
     no: '03',
     title: 'Sit & Eat',
+    color: 'var(--peach)',
     year: '2024',
     kind: 'Group project',
     role: 'Overall user interface builder and designer',
@@ -241,6 +252,7 @@ export const caseStudies: CaseStudy[] = [
   {
     no: '04',
     title: 'Lokaspot',
+    color: 'var(--mint)',
     year: '2025',
     kind: 'Group project',
     role: 'UI/UX designer',

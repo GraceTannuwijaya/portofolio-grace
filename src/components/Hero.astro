@@ -1,87 +1,113 @@
 ---
-import { profile, experience } from '../data/portfolio';
+import { profile, experience, tools } from '../data/portfolio';
 const now = experience[0];
+const marquee = ['UI/UX Design', 'Design Systems', 'User Flows', 'Prototyping', 'Wireframing', 'Business Process', 'Web & Mobile', ...tools];
 ---
 <section class="wrap hero" id="top">
   <div class="bento">
     <div class="card intro">
       <div class="status"><span class="dot"></span>Available for UI/UX roles</div>
       <h1>
-        Grace Tannuwijaya <span class="muted">designs clear interfaces for complex business systems.</span>
+        Hi, I'm Grace. I design <em class="serif">clear</em> interfaces for <span class="mark">complex</span> business systems.
       </h1>
       <p class="lead">{profile.intro}</p>
       <div class="actions">
-        <a class="btn btn--dark" href="#work">View work</a>
+        <a class="btn btn--dark" href="#work">View my work</a>
         <a class="btn btn--line" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
+      <svg class="squiggle" viewBox="0 0 120 40" aria-hidden="true"><path d="M2 30c12-22 22-22 30 0s18 22 30 0 20-22 30 0 16 18 26 4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
     </div>
 
     <figure class="card photo">
       <img src="/img/portrait.jpg" alt="Portrait of Grace Tannuwijaya" width="720" height="960" fetchpriority="high" />
-      <figcaption><span>{profile.location}</span></figcaption>
+      <span class="sticker">UI/UX<br />Designer</span>
+      <figcaption>Based in {profile.location}</figcaption>
     </figure>
 
     <div class="card now">
-      <p class="label">Currently</p>
-      <p class="now__role">{now.role}</p>
-      <p class="now__org">{now.org}</p>
+      <p class="label">Currently at</p>
+      <div>
+        <p class="now__role">{now.role}</p>
+        <p class="now__org">{now.org}</p>
+      </div>
       <p class="now__date">{now.period}</p>
     </div>
 
-    {profile.stats.slice(0, 2).map((s) => (
-      <div class="card stat">
+    {profile.stats.slice(0, 2).map((s, i) => (
+      <div class={`card stat stat--${i}`}>
         <p class="stat__v">{s.value}</p>
         <p class="stat__l">{s.label}</p>
       </div>
     ))}
-
   </div>
 </section>
 
+<div class="mq-clip" aria-hidden="true"><div class="marquee">
+  <div class="marquee__track">
+    {[0, 1].map(() => (
+      <div class="marquee__set">
+        {marquee.map((m) => <span>{m}<i>✦</i></span>)}
+      </div>
+    ))}
+  </div>
+</div></div>
+
 <style>
-  .hero { padding-top: clamp(28px, 5vw, 56px); }
+  .hero { padding-top: clamp(28px, 5vw, 52px); }
   .bento {
-    display: grid; gap: 12px;
-    grid-template-columns: repeat(4, 1fr);
+    display: grid; gap: 14px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-areas:
       'intro intro intro photo'
       'intro intro intro photo'
       'now now s1 s2';
   }
-  .card { padding: 22px; }
-  .intro { grid-area: intro; padding: clamp(24px, 3.4vw, 40px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
-  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
-  h1 { font-size: clamp(28px, 4vw, 46px); font-weight: 600; letter-spacing: -.035em; line-height: 1.08; max-width: 20ch; }
-  .muted { color: var(--ink-3); }
-  .lead { color: var(--ink-2); max-width: 52ch; font-size: 15.5px; }
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .card { padding: 24px; }
+  .intro { grid-area: intro; position: relative; overflow: hidden; padding: clamp(26px, 3.6vw, 44px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
+  .status { display: inline-flex; align-self: flex-start; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; padding: 7px 13px 7px 11px; border-radius: 999px; background: var(--mint); }
+  h1 { font-size: clamp(30px, 4.4vw, 54px); font-weight: 750; letter-spacing: -.045em; line-height: 1.04; max-width: 17ch; position: relative; z-index: 1; }
+  h1 em { color: var(--pink); font-size: 1.12em; }
+  .mark { background: linear-gradient(transparent 58%, var(--butter) 58%, var(--butter) 92%, transparent 92%); padding: 0 .08em; }
+  .lead { color: var(--ink-2); max-width: 50ch; position: relative; z-index: 1; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .squiggle { position: absolute; right: -10px; top: 26px; width: 130px; color: var(--lilac); transform: rotate(-8deg); }
 
-  .photo { grid-area: photo; padding: 8px 8px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
-  .photo img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; object-position: center top; border-radius: 12px; }
-  .photo figcaption { line-height: 1; }
-  .photo figcaption span { display: inline-block; font-size: 12px; font-weight: 500; padding: 6px 10px; border-radius: 8px; background: var(--soft); color: var(--ink-2); }
+  .photo { grid-area: photo; padding: 10px; background: var(--pink-2); position: relative; display: flex; flex-direction: column; gap: 10px; }
+  .photo img { width: 100%; height: auto; aspect-ratio: 3/4; flex: 1; object-fit: cover; object-position: center top; border-radius: 16px; }
+  .sticker {
+    position: absolute; top: 20px; right: 8px; z-index: 1; transform: rotate(8deg);
+    background: var(--butter); border: 1.5px solid var(--ink); border-radius: 14px; padding: 8px 12px;
+    font-size: 12px; font-weight: 750; line-height: 1.15; text-align: center; box-shadow: 0 3px 0 var(--ink);
+  }
+  figcaption { font-size: 12.5px; font-weight: 600; text-align: center; padding-bottom: 4px; }
 
-  .now { grid-area: now; display: flex; flex-direction: column; }
-  .now .label { margin-bottom: auto; padding-bottom: 18px; }
-  .now__role { font-weight: 600; letter-spacing: -.01em; }
-  .now__org { font-size: 13px; color: var(--ink-2); }
-  .now__date { font-family: var(--mono); font-size: 11.5px; color: var(--accent); margin-top: 8px; }
+  .now { grid-area: now; background: var(--ink); color: #fff; border-color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .now .label { color: #b9b4c2; }
+  .now__role { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+  .now__org { font-size: 14px; color: #cfcad8; }
+  .now__date { align-self: flex-start; font-size: 12px; font-weight: 650; padding: 6px 11px; border-radius: 999px; background: var(--pink); color: #fff; }
 
   .stat { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
-  .stat:nth-of-type(4) { grid-area: s1; }
-  .stat:nth-of-type(5) { grid-area: s2; }
-  .stat__v { font-size: 40px; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
-  .stat__l { font-size: 13px; color: var(--ink-2); }
+  .stat--0 { grid-area: s1; background: var(--sky); }
+  .stat--1 { grid-area: s2; background: var(--butter); }
+  .stat__v { font-size: 52px; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+  .stat__l { font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
 
+  .mq-clip { overflow: hidden; padding: 10px 0; margin-top: clamp(30px, 5vw, 54px); }
+  .marquee { margin-top: 0;  background: var(--ink); color: #fff; transform: rotate(-1.2deg); overflow: hidden; padding: 14px 0; border-block: 1.5px solid var(--ink); }
+  .marquee__track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+  .marquee__set { display: flex; }
+  .marquee span { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; font-size: 17px; font-weight: 650; white-space: nowrap; }
+  .marquee i { color: var(--pink); font-style: normal; }
+  @keyframes slide { to { transform: translateX(-50%); } }
 
   @media (max-width: 860px) {
-    .bento {
-      grid-template-columns: 1fr 1fr;
-      grid-template-areas: 'intro intro' 'photo now' 'photo now' 's1 s2';
-    }
+    .bento { grid-template-columns: 1fr 1fr; grid-template-areas: 'intro intro' 'photo now' 'photo now' 's1 s2'; }
   }
   @media (max-width: 520px) {
     .bento { grid-template-areas: 'intro intro' 'photo photo' 'now now' 's1 s2'; }
-    .photo img { max-width: 260px; }
+    .photo img { max-height: 380px; }
+    .squiggle { display: none; }
+    .stat__v { font-size: 40px; }
   }
 </style>

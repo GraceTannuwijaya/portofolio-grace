@@ -3,28 +3,33 @@ import { workProjects } from '../data/portfolio';
 ---
 <section class="section wrap" id="work">
   <div class="sec-head">
-    <h2>Industry work</h2>
+    <h2>Industry <em>work</em></h2>
     <span class="label">PT Siaga Abdi Utama · 2026</span>
   </div>
 
-  <div class="card list reveal">
+  <div class="list reveal">
     {workProjects.map((p, i) => (
-      <details name="work" open={i === 0}>
+      <details name="work" open={i === 0} style={`--c:${p.color}`}>
         <summary>
           <span class="idx">{String(i + 1).padStart(2, '0')}</span>
           <span class="t">{p.title}</span>
           <span class="type">{p.type}</span>
           <span class="date">{p.period}</span>
-          <svg class="chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 5.25 7 8.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="chev" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14"><path d="M3.5 5.25 7 8.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
         </summary>
         <div class="body">
-          <p class="sum">{p.summary}</p>
-          <ul>{p.points.map((pt) => <li>{pt}</li>)}</ul>
-          <div class="foot">
+          <div class="cover">
+            <img src={p.images[0]} alt="" loading="lazy" />
+          </div>
+          <div class="info">
+            <p class="sum">{p.summary}</p>
+            <ul>{p.points.map((pt) => <li>{pt}</li>)}</ul>
             <div class="tags">{p.tags.map((t) => <span class="chip">{t}</span>)}</div>
             <a class="btn btn--dark view" href={`/projects/${p.slug}/`}>
               View Details Project
-              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
         </div>
@@ -34,36 +39,43 @@ import { workProjects } from '../data/portfolio';
 </section>
 
 <style>
-  .list { overflow: hidden; }
-  details + details { border-top: 1px solid var(--line); }
+  .list { display: grid; gap: 10px; }
+  details { background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; overflow: hidden; transition: border-color .2s, box-shadow .2s, background .2s; }
+  details:hover { border-color: var(--ink); }
+  details[open] { background: var(--c); border-color: var(--ink); box-shadow: 0 5px 0 var(--ink); }
   summary {
     list-style: none; cursor: pointer; display: grid; align-items: center; gap: 16px;
-    grid-template-columns: 28px 1fr 200px 140px 14px; padding: 16px 20px; transition: background .15s;
+    grid-template-columns: 44px minmax(0, 1fr) 210px 150px 32px; padding: 16px 18px;
   }
   summary::-webkit-details-marker { display: none; }
-  summary:hover { background: #fbfbfa; }
-  .idx { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
-  .t { font-weight: 500; letter-spacing: -.01em; }
-  .type { font-size: 13px; color: var(--ink-2); }
-  .date { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); text-align: right; }
-  .chev { color: var(--ink-3); transition: transform .2s; }
-  details[open] .chev { transform: rotate(180deg); }
-  details[open] summary .t { color: var(--accent); }
-  .body { padding: 0 20px 20px 64px; display: grid; gap: 12px; }
-  .sum, ul { max-width: 720px; }
-  .sum { color: var(--ink-2); }
-  ul { list-style: none; display: grid; gap: 6px; }
-  li { position: relative; padding-left: 16px; font-size: 14px; }
-  li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
-  .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 4px; }
+  .idx { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 750; background: var(--c); border: 1.5px solid var(--ink); }
+  details[open] .idx { background: #fff; }
+  .t { font-size: clamp(16px, 1.8vw, 19px); font-weight: 700; letter-spacing: -.02em; }
+  .type { font-size: 13.5px; color: var(--ink-2); font-weight: 500; }
+  .date { font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-align: right; }
+  .chev { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); transition: transform .25s, background .2s; }
+  details[open] .chev { transform: rotate(180deg); background: var(--ink); color: #fff; }
+
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 22px; padding: 4px 18px 20px; align-items: start; }
+  .cover { background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; padding: 10px; height: 280px; display: grid; place-items: center; overflow: hidden; }
+  .cover img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+  .info { display: grid; gap: 14px; align-content: start; }
+  .sum { font-size: 15.5px; font-weight: 500; }
+  ul { list-style: none; display: grid; gap: 7px; }
+  li { position: relative; padding-left: 24px; font-size: 14px; color: var(--ink-2); }
+  li::before { content: '✦'; position: absolute; left: 2px; top: 0; color: var(--pink); font-size: 13px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .view { height: 36px; font-size: 13.5px; }
+  .tags .chip { background: rgba(255,255,255,.75); }
+  .view { justify-self: start; }
   .view svg { transition: transform .2s; }
   .view:hover svg { transform: translateX(3px); }
-  @media (max-width: 760px) {
-    summary { grid-template-columns: 24px 1fr 14px; row-gap: 2px; }
+
+  @media (max-width: 860px) {
+    summary { grid-template-columns: 40px minmax(0, 1fr) 32px; row-gap: 2px; }
     .type, .date { grid-column: 2; text-align: left; }
-    .chev { grid-column: 3; grid-row: 1; }
-    .body { padding-left: 20px; }
+    .chev { grid-column: 3; grid-row: 1 / span 3; }
+    .idx { grid-row: 1 / span 3; }
+    .body { grid-template-columns: 1fr; }
+    .cover { height: 220px; }
   }
 </style>

@@ -17,7 +17,7 @@ const org = experience[0].org;
 ---
 <Base title={`${p.title} — Grace Tannuwijaya`} description={p.summary}>
   <Nav />
-  <main class="wrap page">
+  <main class="wrap page" style={`--c:${p.color}`}>
     <div class="topbar">
       <a class="back" href="/#work" data-back aria-label="Back to Industry work">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -28,6 +28,7 @@ const org = experience[0].org;
     </nav>
     </div>
 
+    <div class="hero-panel">
     <header class="head">
       <div>
         <p class="label">Project {String(index + 1).padStart(2, '0')} · {org}</p>
@@ -38,6 +39,7 @@ const org = experience[0].org;
     </header>
 
     <Gallery images={p.images} title={p.title} />
+    </div>
 
     <div class="content">
       <article class="main">
@@ -106,11 +108,11 @@ const org = experience[0].org;
   .page { padding-top: 28px; }
   .topbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
   .back {
-    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 10px;
-    border: 1px solid var(--line); border-radius: 10px; background: var(--card);
-    font-size: 13.5px; font-weight: 500; transition: border-color .15s, transform .15s;
+    display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px 0 12px;
+    border: 1.5px solid var(--ink); border-radius: 999px; background: var(--card); box-shadow: 0 3px 0 var(--ink);
+    font-size: 13.5px; font-weight: 650; transition: border-color .15s, transform .15s;
   }
-  .back:hover { border-color: var(--ink-3); }
+  .back:hover { background: var(--butter); }
   .back:hover svg { transform: translateX(-2px); }
   .back svg { transition: transform .15s; }
   .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--ink-3); }
@@ -119,20 +121,24 @@ const org = experience[0].org;
   .crumbs a:hover { color: var(--ink); text-decoration: underline; }
   .crumbs [aria-current] { color: var(--ink); font-weight: 500; }
 
+  .hero-panel { background: var(--c); border: 1.5px solid var(--ink); border-radius: 28px; padding: clamp(18px, 3vw, 28px); box-shadow: 0 6px 0 var(--ink); }
+  .hero-panel :global(.gallery) { border: 1.5px solid var(--ink); background: #fff; }
+  .hero-panel :global(.tile) { background: #fff; }
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 20px; }
-  h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; margin: 8px 0 8px; }
-  .summary { color: var(--ink-2); max-width: 60ch; }
+  h1 { font-size: clamp(32px, 5vw, 56px); font-weight: 800; letter-spacing: -.045em; line-height: 1.1; margin: 8px 0 8px; }
+  .summary { color: var(--ink); opacity: .78; font-weight: 500; max-width: 60ch; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags .chip { background: #fff; border: 1.5px solid var(--ink); color: var(--ink); }
 
-  .content { display: grid; grid-template-columns: 1fr 340px; gap: 12px; margin-top: 12px; align-items: start; }
+  .content { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; margin-top: 22px; align-items: start; }
   .main { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(22px, 3vw, 32px); display: grid; gap: 32px; }
-  h2 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 12px; }
+  h2 { font-size: 22px; font-weight: 750; letter-spacing: -.02em; margin-bottom: 12px; }
   .desc { color: var(--ink-2); font-size: 15.5px; line-height: 1.7; }
   .challenges { list-style: none; display: grid; }
   .challenges li { display: grid; grid-template-columns: 36px 1fr; gap: 8px; padding: 14px 0; border-top: 1px solid var(--line); }
   .challenges li:last-child { padding-bottom: 0; }
-  .n { font-family: var(--mono); font-size: 12px; color: var(--accent); padding-top: 2px; }
-  .ct { font-weight: 500; letter-spacing: -.01em; }
+  .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 750; background: var(--c); border: 1.5px solid var(--ink); }
+  .ct { font-weight: 700; letter-spacing: -.01em; }
   .cx { font-size: 14px; color: var(--ink-2); }
 
   .side { display: grid; gap: 12px; position: sticky; top: 88px; }
@@ -142,16 +148,16 @@ const org = experience[0].org;
   dl div:first-child { border-top: 0; padding-top: 0; }
   dl div:last-child { padding-bottom: 0; }
   dt { color: var(--ink-3); }
-  dd { font-weight: 500; }
+  dd { font-weight: 650; }
   .did ul { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
   .did li { position: relative; padding-left: 16px; font-size: 13.5px; color: var(--ink-2); }
-  .did li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
+  .did li::before { content: '✦'; position: absolute; left: 0; top: 0; color: var(--pink); font-size: 12px; }
 
-  .next { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 12px; padding: 22px 24px; transition: border-color .2s, box-shadow .2s; }
-  .next:hover { border-color: #dcdad5; box-shadow: 0 12px 32px -18px rgba(0,0,0,.18); }
-  .next__t { font-size: 18px; font-weight: 600; letter-spacing: -.02em; margin-top: 4px; }
+  .next { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 16px; padding: 24px 26px; border: 1.5px solid var(--ink); box-shadow: 0 5px 0 var(--ink); transition: border-color .2s, box-shadow .2s; }
+  .next:hover { background: var(--butter); }
+  .next__t { font-size: 22px; font-weight: 750; letter-spacing: -.02em; margin-top: 4px; }
   .next__s { font-size: 13px; color: var(--ink-2); }
-  .next__arrow { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; transition: transform .2s; }
+  .next__arrow { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--pink); color: #fff; transition: transform .2s; }
   .next:hover .next__arrow { transform: translateX(4px); }
 
   @media (max-width: 900px) {

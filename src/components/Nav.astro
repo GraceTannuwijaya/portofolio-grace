@@ -1,5 +1,4 @@
 ---
-import { profile } from '../data/portfolio';
 const links = [
   ['Work', '/#work'],
   ['Projects', '/#projects'],
@@ -9,8 +8,8 @@ const links = [
 <header class="nav">
   <div class="pill">
     <a href="/" class="logo" aria-label="Home">
-      <img src="/img/portrait.jpg" alt="" width="28" height="28" />
-      <span>Grace T.</span>
+      <img src="/img/portrait.jpg" alt="" width="30" height="30" />
+      <span>Grace<em class="serif">.</em></span>
     </a>
     <nav aria-label="Main">
       {links.map(([l, h]) => <a href={h} data-link={h}>{l}</a>)}
@@ -33,19 +32,20 @@ const links = [
 <style>
   .nav { position: sticky; top: 14px; z-index: 50; display: flex; justify-content: center; padding: 0 var(--pad); }
   .pill {
-    display: flex; align-items: center; gap: 6px; padding: 5px;
-    background: color-mix(in srgb, #fff 82%, transparent);
-    backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    border: 1px solid var(--line); border-radius: 14px;
-    box-shadow: 0 6px 24px -12px rgba(0,0,0,.12);
+    display: flex; align-items: center; gap: 6px; padding: 6px;
+    background: color-mix(in srgb, #fff 86%, transparent);
+    backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    border: 1.5px solid var(--ink); border-radius: 999px;
+    box-shadow: 0 4px 0 -1px var(--ink);
   }
-  .logo { display: flex; align-items: center; gap: 8px; padding: 0 10px 0 2px; font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; }
-  .logo img { width: 28px; height: 28px; border-radius: 9px; object-fit: cover; object-position: top; }
-  nav { display: flex; gap: 2px; padding-left: 6px; border-left: 1px solid var(--line); }
-  nav a { font-size: 13.5px; color: var(--ink-2); padding: 7px 12px; border-radius: 9px; transition: background .15s, color .15s; }
+  .logo { display: flex; align-items: center; gap: 8px; padding: 0 10px 0 0; font-size: 15px; font-weight: 750; letter-spacing: -.02em; }
+  .logo img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: top; border: 1.5px solid var(--ink); }
+  .logo em { color: var(--pink); font-size: 22px; line-height: 0; }
+  nav { display: flex; gap: 2px; }
+  nav a { font-size: 14px; font-weight: 550; color: var(--ink-2); padding: 7px 13px; border-radius: 999px; transition: background .15s, color .15s; }
   nav a:hover { color: var(--ink); background: var(--soft); }
-  nav a.on { color: var(--ink); background: var(--soft); font-weight: 500; }
-  .cta { font-size: 13.5px; font-weight: 500; padding: 7px 14px; border-radius: 9px; background: var(--ink); color: #fff; }
-  .cta:hover { background: #333336; }
-  @media (max-width: 420px) { .logo span { display: none; } nav a { padding: 7px 9px; } }
+  nav a.on { color: var(--ink); background: var(--butter); }
+  .cta { font-size: 14px; font-weight: 650; padding: 8px 16px; border-radius: 999px; background: var(--pink); color: #fff; transition: background .15s; }
+  .cta:hover { background: var(--ink); }
+  @media (max-width: 440px) { .logo span { display: none; } nav a { padding: 7px 9px; font-size: 13.5px; } .cta { padding: 8px 12px; } }
 </style>
