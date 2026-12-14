@@ -22,16 +22,17 @@ const year = new Date().getFullYear();
 
 <style>
   .cta {
-    background: var(--ink); color: #fff; border-radius: 28px; padding: clamp(28px, 5vw, 56px);
-    border: 1.5px solid var(--ink); box-shadow: 0 6px 0 var(--pink); position: relative; overflow: hidden;
-    display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
+    background: var(--ink); color: #fff; border-radius: 20px; padding: clamp(20px, 3vw, 28px) clamp(20px, 3vw, 32px);
+    border: 1.5px solid var(--ink); box-shadow: 0 4px 0 var(--pink); position: relative; overflow: hidden;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; flex-wrap: wrap;
   }
-  .cta .label { color: #fff; opacity: .85; margin-bottom: 10px; }
+  .cta .label { color: #fff; opacity: .7; margin-bottom: 4px; }
   .cta > * { position: relative; }
-  .cta::before { content: ''; position: absolute; width: 340px; height: 340px; right: -90px; top: -150px; border-radius: 50%; background: var(--pink); opacity: .9; }
-  h2 { font-size: clamp(30px, 4.6vw, 52px); font-weight: 800; letter-spacing: -.045em; line-height: 1.02; max-width: 13ch; }
+  .cta::before { content: ''; position: absolute; width: 160px; height: 160px; right: -50px; top: -90px; border-radius: 50%; background: var(--pink); opacity: .9; }
+  h2 { font-size: clamp(20px, 2.4vw, 26px); font-weight: 750; letter-spacing: -.03em; line-height: 1.15; }
   h2 em { color: var(--pink); font-size: 1.1em; }
   .links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .links .btn { height: 40px; padding: 0 16px; font-size: 13.5px; }
   .btn--light { background: #fff; color: var(--ink); }
   .btn--light:hover { background: var(--pink-2); }
   .btn--ghost { border: 1.5px solid #4a4652; color: #fff; background: transparent; }
