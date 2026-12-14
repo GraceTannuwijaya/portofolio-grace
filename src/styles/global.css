@@ -1,20 +1,20 @@
 :root {
-  --bg: #fffdf9;
+  --bg: #f8f8f7;
   --card: #ffffff;
-  --soft: #f4f1ec;
-  --ink: #1d1a24;
-  --ink-2: #5e5a66;
-  --ink-3: #9a96a1;
-  --line: #ebe6df;
+  --soft: #f1f2f4;
+  --ink: #141a2a;
+  --ink-2: #545b6b;
+  --ink-3: #959cab;
+  --line: #e4e6ea;
 
-  --pink: #ff5a9e;
-  --pink-2: #fde6ef;
+  --pink: #2448c8; /* accent: deep professional blue */
+  --pink-2: #e7ecfb;
   /* Soft neutrals: one accent (pink) on a warm grey/white base */
-  --butter: #fde6ef;
-  --mint: #f3f0eb;
-  --sky: #f3f0eb;
-  --lilac: #f3f0eb;
-  --peach: #f3f0eb;
+  --butter: #e7ecfb;
+  --mint: #eff1f4;
+  --sky: #eff1f4;
+  --lilac: #eff1f4;
+  --peach: #eff1f4;
   --accent: var(--pink);
   --accent-soft: var(--pink-2);
   --green: #1fae5b;
@@ -25,14 +25,14 @@
   --max: 1120px;
   --pad: clamp(16px, 4vw, 32px);
   --r: 24px;
-  --shadow: 0 1px 0 rgba(29,26,36,.04), 0 14px 34px -22px rgba(29,26,36,.28);
+  --shadow: 0 1px 0 rgba(20,26,42,.04), 0 14px 34px -22px rgba(20,26,42,.25);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 body {
   background-color: var(--bg);
-  background-image: radial-gradient(rgba(29,26,36,.09) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(20,26,42,.07) 1px, transparent 1px);
   background-size: 22px 22px;
   color: var(--ink); font-family: var(--sans);
   font-size: 15.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip;
