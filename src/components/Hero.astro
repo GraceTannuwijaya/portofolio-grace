@@ -6,7 +6,6 @@ const marquee = ['UI/UX Design', 'Design Systems', 'User Flows', 'Prototyping', 
 <section class="wrap hero" id="top">
   <div class="bento">
     <div class="card intro">
-      <div class="status"><span class="dot"></span>Available for UI/UX roles</div>
       <h1>
         Hi, I'm Grace. I design <em class="serif">clear</em> interfaces for <span class="mark">complex</span> business systems.
       </h1>
@@ -19,7 +18,6 @@ const marquee = ['UI/UX Design', 'Design Systems', 'User Flows', 'Prototyping', 
 
     <figure class="card photo">
       <img src="/img/portrait.jpg" alt="Portrait of Grace Tannuwijaya" width="720" height="960" fetchpriority="high" />
-      <span class="sticker">UI/UX<br />Designer</span>
       <figcaption>Based in {profile.location}</figcaption>
     </figure>
 
@@ -65,7 +63,6 @@ const marquee = ['UI/UX Design', 'Design Systems', 'User Flows', 'Prototyping', 
   }
   .card { padding: 24px; }
   .intro { grid-area: intro; position: relative; overflow: hidden; padding: clamp(26px, 3.6vw, 44px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
-  .status { display: inline-flex; align-self: flex-start; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; padding: 7px 13px 7px 11px; border-radius: 999px; background: var(--mint); }
   h1 { font-size: clamp(30px, 4.4vw, 54px); font-weight: 750; letter-spacing: -.045em; line-height: 1.04; max-width: 17ch; position: relative; z-index: 1; }
   h1 em { color: var(--pink); font-size: 1.12em; }
   .mark { background: linear-gradient(transparent 58%, var(--butter) 58%, var(--butter) 92%, transparent 92%); padding: 0 .08em; }
@@ -74,11 +71,6 @@ const marquee = ['UI/UX Design', 'Design Systems', 'User Flows', 'Prototyping', 
 
   .photo { grid-area: photo; padding: 10px; background: var(--pink-2); position: relative; display: flex; flex-direction: column; gap: 10px; }
   .photo img { width: 100%; height: auto; aspect-ratio: 3/4; flex: 1; object-fit: cover; object-position: center top; border-radius: 16px; }
-  .sticker {
-    position: absolute; top: 20px; right: 8px; z-index: 1; transform: rotate(8deg);
-    background: #fff; border: 1.5px solid var(--ink); border-radius: 14px; padding: 8px 12px;
-    font-size: 12px; font-weight: 750; line-height: 1.15; text-align: center; box-shadow: 0 3px 0 var(--ink);
-  }
   figcaption { font-size: 12.5px; font-weight: 600; text-align: center; padding-bottom: 4px; }
 
   .now { grid-area: now; background: var(--ink); color: #fff; border-color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
