@@ -15,7 +15,6 @@ const marquee = ['UI/UX Design', 'Design Systems', 'User Flows', 'Prototyping', 
         <a class="btn btn--dark" href="#work">View my work</a>
         <a class="btn btn--line" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
-      <svg class="squiggle" viewBox="0 0 120 40" aria-hidden="true"><path d="M2 30c12-22 22-22 30 0s18 22 30 0 20-22 30 0 16 18 26 4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
     </div>
 
     <figure class="card photo">
@@ -70,7 +69,6 @@ const marquee = ['UI/UX Design', 'Design Systems', 'User Flows', 'Prototyping', 
   .mark { background: linear-gradient(transparent 58%, var(--butter) 58%, var(--butter) 92%, transparent 92%); padding: 0 .08em; }
   .lead { color: var(--ink-2); max-width: 50ch; position: relative; z-index: 1; }
   .actions { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
-  .squiggle { position: absolute; right: -10px; top: 26px; width: 130px; color: var(--pink-2); transform: rotate(-8deg); }
 
   .photo { grid-area: photo; padding: 10px; background: var(--pink-2); position: relative; display: flex; flex-direction: column; gap: 10px; }
   .photo img { width: 100%; height: auto; aspect-ratio: 3/4; flex: 1; object-fit: cover; object-position: center top; border-radius: 16px; }
@@ -93,8 +91,8 @@ const marquee = ['UI/UX Design', 'Design Systems', 'User Flows', 'Prototyping', 
   .stat__v { font-size: 52px; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
   .stat__l { font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
 
-  .mq-clip { overflow: hidden; padding: 10px 0; margin-top: clamp(30px, 5vw, 54px); }
-  .marquee { margin-top: 0;  background: var(--ink); color: #fff; transform: rotate(-1.2deg); overflow: hidden; padding: 14px 0; border-block: 1.5px solid var(--ink); }
+  .mq-clip { overflow: hidden; padding: 0; margin-top: clamp(30px, 5vw, 54px); }
+  .marquee { margin-top: 0;  background: var(--ink); color: #fff; overflow: hidden; padding: 14px 0; border-block: 1.5px solid var(--ink); }
   .marquee__track { display: flex; width: max-content; animation: slide 38s linear infinite; }
   .marquee__set { display: flex; }
   .marquee span { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; font-size: 17px; font-weight: 650; white-space: nowrap; }
@@ -107,7 +105,6 @@ const marquee = ['UI/UX Design', 'Design Systems', 'User Flows', 'Prototyping', 
   @media (max-width: 520px) {
     .bento { grid-template-areas: 'intro intro' 'photo photo' 'now now' 's1 s2'; }
     .photo img { max-height: 380px; }
-    .squiggle { display: none; }
-    .stat__v { font-size: 40px; }
+      .stat__v { font-size: 40px; }
   }
 </style>

@@ -6,6 +6,10 @@ import { workProjects } from '../data/portfolio';
     <h2>Industry <em>work</em></h2>
     <span class="label">PT Siaga Abdi Utama · 2026</span>
   </div>
+  <p class="notice">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.25v3.5M8 5.1v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>All project information and screenshots below are shared with permission from PT Siaga Abdi Utama (SAU).</span>
+  </p>
 
   <div class="list reveal">
     {workProjects.map((p, i) => (
@@ -39,43 +43,44 @@ import { workProjects } from '../data/portfolio';
 </section>
 
 <style>
-  .list { display: grid; gap: 10px; }
-  details { background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; overflow: hidden; transition: border-color .2s, box-shadow .2s, background .2s; }
-  details:hover { border-color: var(--ink); }
-  details[open] { background: var(--card); border-color: var(--ink); box-shadow: 0 5px 0 var(--ink); }
+  .notice { display: flex; align-items: flex-start; gap: 10px; margin: -12px 0 22px; padding: 12px 16px; border-radius: 14px; background: var(--pink-2); color: var(--ink); font-size: 13.5px; font-weight: 500; }
+  .notice svg { flex: none; margin-top: 2px; color: var(--pink); }
+  .list { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  details + details { border-top: 1px solid var(--line); }
+  details[open] { background: #fcfcfd; }
   summary {
     list-style: none; cursor: pointer; display: grid; align-items: center; gap: 16px;
-    grid-template-columns: 44px minmax(0, 1fr) 210px 150px 32px; padding: 16px 18px;
+    grid-template-columns: 32px minmax(0, 1fr) 210px 150px 28px; padding: 18px 22px; transition: background .15s;
   }
   summary::-webkit-details-marker { display: none; }
-  .idx { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 750; background: #fff; border: 1.5px solid var(--ink); }
-  details[open] .idx { background: var(--pink); color: #fff; }
-  .t { font-size: clamp(16px, 1.8vw, 19px); font-weight: 700; letter-spacing: -.02em; }
+  summary:hover { background: var(--soft); }
+  .idx { font-size: 13px; font-weight: 700; color: var(--ink-3); }
+  details[open] .idx { color: var(--pink); }
+  .t { font-size: clamp(16px, 1.7vw, 18px); font-weight: 700; letter-spacing: -.02em; }
   .type { font-size: 13.5px; color: var(--ink-2); font-weight: 500; }
-  .date { font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-align: right; }
-  .chev { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); transition: transform .25s, background .2s; }
-  details[open] .chev { transform: rotate(180deg); background: var(--ink); color: #fff; }
+  .date { font-size: 12.5px; font-weight: 600; color: var(--ink-3); text-align: right; }
+  .chev { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); transition: transform .25s, background .2s, color .2s; }
+  details[open] .chev { transform: rotate(180deg); background: var(--pink-2); color: var(--pink); }
 
-  .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 22px; padding: 4px 18px 20px; align-items: start; }
-  .cover { background: var(--soft); border: 1.5px solid var(--ink); border-radius: 16px; padding: 10px; height: 280px; display: grid; place-items: center; overflow: hidden; }
-  .cover img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; padding: 2px 22px 24px 70px; align-items: start; }
+  .cover { background: var(--soft); border-radius: 14px; padding: 10px; height: 260px; display: grid; place-items: center; overflow: hidden; }
+  .cover img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
   .info { display: grid; gap: 14px; align-content: start; }
-  .sum { font-size: 15.5px; font-weight: 500; }
+  .sum { font-size: 15px; font-weight: 500; }
   ul { list-style: none; display: grid; gap: 7px; }
-  li { position: relative; padding-left: 24px; font-size: 14px; color: var(--ink-2); }
-  li::before { content: '✦'; position: absolute; left: 2px; top: 0; color: var(--pink); font-size: 13px; }
+  li { position: relative; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+  li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  
-  .view { justify-self: start; }
+  .view { justify-self: start; height: 40px; font-size: 13.5px; }
   .view svg { transition: transform .2s; }
   .view:hover svg { transform: translateX(3px); }
 
   @media (max-width: 860px) {
-    summary { grid-template-columns: 40px minmax(0, 1fr) 32px; row-gap: 2px; }
+    summary { grid-template-columns: 28px minmax(0, 1fr) 28px; row-gap: 2px; padding: 16px 18px; }
     .type, .date { grid-column: 2; text-align: left; }
     .chev { grid-column: 3; grid-row: 1 / span 3; }
-    .idx { grid-row: 1 / span 3; }
-    .body { grid-template-columns: 1fr; }
-    .cover { height: 220px; }
+    .idx { grid-row: 1; }
+    .body { grid-template-columns: 1fr; padding: 2px 18px 20px; }
+    .cover { height: 210px; }
   }
 </style>
